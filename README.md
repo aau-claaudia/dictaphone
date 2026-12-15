@@ -67,6 +67,10 @@ pip install -e .
 (.venv) nikko@nikkoAtClaaudia:~/projects/dictaphone$ python -m celery -A backend worker -l info --concurrency=1
 ```
 
+## Testing with audit log messages
+See the instructions in the file:
+dictaphone/audit_log_service_mock.py
+
 # Testing on mobile device in local setup
 First create a wireless hotspot from your phone, and connect to this network from your pc.
 Then lookup the ip of that connection using e.g. the ifconfig command.
@@ -89,3 +93,4 @@ nikko@nikkoAtClaaudia:~/projects/dictaphone/frontend$ npm run dev
 You will see from the output that the server starts listening on HTTPS on your IP. 
 From your browser, now go to this URL, e.g. https://10.49.223.156:5173
 Click "accept the risk" and the app should show.
+On android you may need to "allow local units" from the chrome permission settings.

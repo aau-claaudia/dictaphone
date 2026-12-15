@@ -145,6 +145,58 @@ const App = () => {
         window.location.reload();
     };
 
+    // keep the screen "awake" while recording so the ws connection (and recording) is not finalized early
+    useEffect(() => {
+        if (!recording || !("wakeLock" in navigator)) return;
+
+        let active = true;
+        let pending = false;
+        let lock = null;
+
+        async function acquire() {
+            if (!active || pending || lock || document.visibilityState !== "visible") {
+                return;
+            }
+
+            pending = true;
+            try {
+                const acquired = await navigator.wakeLock.request("screen");
+                // testing fail scenario: throw new DOMException("Testing browser not able to get screen lock.");
+
+                if (!active || document.visibilityState !== "visible") {
+                    await acquired.release();
+                    return;
+                }
+                console.debug("Screen WakeLock acquired.")
+                lock = acquired;
+                acquired.addEventListener("release", () => {
+                    if (lock === acquired) lock = null;
+                });
+            } catch (error) {
+                console.warn("Could not acquire screen wake lock - the device possibly has low battery", error);
+            } finally {
+                pending = false;
+            }
+        }
+
+        function handleVisibilityChange() {
+            if (document.visibilityState === "visible") acquire();
+        }
+
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+        acquire();
+
+        return () => {
+            active = false;
+            document.removeEventListener("visibilitychange", handleVisibilityChange);
+            if (lock) {
+                lock.release().catch((error) =>
+                    console.warn("Could not release screen wake lock:", error)
+                );
+            }
+        };
+    }, [recording]);
+
     const initializeState = async () => {
         console.log("WebSocket connected");
         sendControlMessage("initialize");

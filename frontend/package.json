@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "extendable-media-recorder": "^9.2.29",
-    "extendable-media-recorder-wav-encoder": "^7.0.131",
+    "extendable-media-recorder": "^9.2.40",
+    "extendable-media-recorder-wav-encoder": "^7.0.140",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
@@ -24,11 +24,11 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
-    "@vitejs/plugin-react": "^6.1.1",
-    "eslint": "^10.11.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.7",
-    "globals": "^17.12.0",
-    "vite": "^8.3.0"
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "vite": "^8.4.3"
   }
 }
